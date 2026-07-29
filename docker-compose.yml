@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    ports:
+      - '54322:5432'
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pricing_tool_demo_pg:/var/lib/postgresql/data
+
+volumes:
+  pricing_tool_demo_pg:

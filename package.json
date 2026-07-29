@@ -1,0 +1,18 @@
+{
+  "name": "pricing-scraping-tool-demo",
+  "private": true,
+  "description": "Sanitized architecture skeleton of a production competitor-price monitoring platform.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "typecheck": "tsc --build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.10"
+  }
+}

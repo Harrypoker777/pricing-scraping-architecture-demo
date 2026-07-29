@@ -1,0 +1,14 @@
+{
+  "name": "@pricing-tool/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./normalize/price": "./src/normalize/price.ts",
+    "./schemas/llm": "./src/schemas/llm.ts"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}
