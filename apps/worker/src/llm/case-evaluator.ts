@@ -21,12 +21,13 @@ import type { LlmClient, AuditLogger } from '@pricing-tool/shared';
 import type { MatchInput, JobContext } from '@pricing-tool/shared';
 import type { MatchType } from '@pricing-tool/shared';
 import type { ScoredCandidate } from '../matching/deterministic-matcher.js';
+import type { CandidateResolver } from '../matching/candidate-resolver.js';
 
 const MATCH_RANK: Record<MatchType, number> = { none: 0, similar: 1, variant: 2, exact: 3 };
 
 const PROMPT_VERSION = 'disambiguation-v3';
 
-export class LlmCaseEvaluator {
+export class LlmCaseEvaluator implements CandidateResolver {
   constructor(
     private readonly llm: LlmClient,
     private readonly audit: AuditLogger,

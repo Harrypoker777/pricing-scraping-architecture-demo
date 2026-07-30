@@ -4,9 +4,18 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./normalize/price": "./src/normalize/price.ts",
-    "./schemas/llm": "./src/schemas/llm.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./normalize/price": {
+      "types": "./dist/normalize/price.d.ts",
+      "default": "./dist/normalize/price.js"
+    },
+    "./schemas/llm": {
+      "types": "./dist/schemas/llm.d.ts",
+      "default": "./dist/schemas/llm.js"
+    }
   },
   "dependencies": {
     "zod": "^4.0.0"
