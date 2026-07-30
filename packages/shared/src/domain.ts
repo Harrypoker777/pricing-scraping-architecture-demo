@@ -43,6 +43,9 @@ export interface ScrapingInputRow {
   job_id: string;
   status: InputStatus;
   raw_text: string;
+  brand: string | null;
+  reference: string | null;
+  fingerprint: string;
 }
 
 export interface ScrapingResultRow {

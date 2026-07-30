@@ -11,7 +11,7 @@
 import type { StorageAdapter, AuditLogger } from '@pricing-tool/shared';
 import type { SiteScenario } from '../sites/site-scenario.js';
 import { scoreCandidates } from '../matching/deterministic-matcher.js';
-import type { LlmCaseEvaluator } from '../llm/case-evaluator.js';
+import type { CandidateResolver } from '../matching/candidate-resolver.js';
 
 const AMBIGUOUS_CONFIDENCE_BAND: [number, number] = [0.55, 0.85];
 
@@ -20,7 +20,7 @@ export class JobRunner {
     private readonly storage: StorageAdapter,
     private readonly audit: AuditLogger,
     private readonly scenario: SiteScenario,
-    private readonly llmGuard: LlmCaseEvaluator,
+    private readonly llmGuard: CandidateResolver,
     private readonly workerId: string,
   ) {}
 
@@ -67,11 +67,23 @@ export class JobRunner {
   }
 
   private async processInput(
-    inputRow: { id: string; raw_text: string },
+    inputRow: {
+      id: string;
+      raw_text: string;
+      brand: string | null;
+      reference: string | null;
+      fingerprint: string;
+    },
     job: { mode: 'exact' | 'similar' | 'both' },
     ctx: { job_id: string; site_id: string; worker_id: string },
   ): Promise<void> {
-    const input = { id: inputRow.id, raw_text: inputRow.raw_text, brand: null, reference: null, fingerprint: inputRow.id };
+    const input = {
+      id: inputRow.id,
+      raw_text: inputRow.raw_text,
+      brand: inputRow.brand,
+      reference: inputRow.reference,
+      fingerprint: inputRow.fingerprint,
+    };
 
     const result = await this.scenario.findCandidates(
       input,

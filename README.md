@@ -100,10 +100,30 @@ npm test
 docker build -t pricing-tool-demo .
 ```
 
-`docker compose up -d` starts the same Postgres major version used by the
-storage adapter during local development. The production composition root,
-database migrations, target adapters, credentials, and client-facing web app
-are intentionally excluded.
+## Experiment with the CLI
+
+The object-oriented `pricing-scrape-lab` CLI turns the architecture sample
+into a credential-free experiment:
+
+```bash
+docker build -t pricing-scrape-lab .
+docker run --rm pricing-scrape-lab demo
+docker run --rm pricing-scrape-lab match \
+  --input "Acme Road Runner 2000" --brand Acme --reference RR-2000
+docker run --rm pricing-scrape-lab normalize-price \
+  --value "1.234,56" --tax-rate 0.16
+```
+
+The `demo` command runs the real job orchestrator against in-memory adapters
+and exposes the resulting job state, match decisions, and audit ledger. The
+matching and price-normalization commands accept user input without contacting
+real vendors. See [`docs/CLI_GUIDE.md`](docs/CLI_GUIDE.md) for custom candidate
+files, PowerShell examples, and an explanation of each output.
+
+`docker compose up -d` remains available when evaluating the Postgres boundary
+used by the storage adapter during local development. The production
+composition root, database migrations, target adapters, credentials, and
+client-facing web app are intentionally excluded.
 
 ## Deployment topology
 

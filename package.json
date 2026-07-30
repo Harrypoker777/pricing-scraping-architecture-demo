@@ -8,10 +8,13 @@
   ],
   "scripts": {
     "build": "tsc --build",
+    "cli": "node apps/worker/dist/cli.js",
+    "pretest": "npm run build",
     "typecheck": "tsc --build",
     "test": "vitest run"
   },
   "devDependencies": {
+    "@types/node": "^22.15.0",
     "typescript": "^5.9.0",
     "vitest": "^4.1.10"
   }
